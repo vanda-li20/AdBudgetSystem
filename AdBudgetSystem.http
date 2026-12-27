@@ -1,0 +1,11 @@
+@AdBudgetSystem_HostAddress = http://localhost:5121
+
+GET {{AdBudgetSystem_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{AdBudgetSystem_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
