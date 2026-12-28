@@ -1,11 +1,57 @@
-@AdBudgetSystem_HostAddress = http://localhost:5121
+@base = http://localhost:8080
 
-GET {{AdBudgetSystem_HostAddress}}/openapi/v1.json
+### Список заявок на отпуск
+GET {{base}}/api/vacations
 Accept: application/json
 
-###
+### Создать заявку на отпуск
+POST {{base}}/api/vacations
+Content-Type: application/json
 
-GET {{AdBudgetSystem_HostAddress}}/weatherforecast/
+{
+  "employeeId": 101,
+  "department": "Разработка",
+  "experienceMonths": 24,
+  "desiredMonth": 6,
+  "vacationDays": 14,
+  "priority": 2
+}
+
+### Остаток дней отпуска
+POST {{base}}/api/vacationbalance
+Content-Type: application/json
+
+{
+  "employeeId": 101,
+  "hireDate": "2024-01-15",
+  "calculationDate": "2026-12-28",
+  "usedVacationDays": 14
+}
+
+### Денежный резерв отпускных
+POST {{base}}/api/vacationreserve
+Content-Type: application/json
+
+{
+  "employeeId": 101,
+  "remainingVacationDays": 67.55,
+  "averageDailyEarnings": 2450.50
+}
+
+### График отпусков на год
+POST {{base}}/api/vacations/schedule
+Content-Type: application/json
+
+{
+  "department": "Разработка",
+  "year": 2026,
+  "employees": [
+    { "employeeId": 1, "experienceMonths": 36, "desiredMonths": [6], "priority": 3, "vacationDays": 14 },
+    { "employeeId": 2, "experienceMonths": 12, "desiredMonths": [6], "priority": 2, "vacationDays": 14 },
+    { "employeeId": 3, "experienceMonths": 6, "desiredMonths": [6], "priority": 1, "vacationDays": 14 }
+  ]
+}
+
+### Производственный календарь
+GET {{base}}/api/productioncalendar/2026
 Accept: application/json
-
-###
